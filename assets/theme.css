@@ -1,0 +1,99 @@
+/* Budarina theme — blue / yellow, "Creative Design" hero (layered over the base bundle) */
+:root{--paper:#163bd2;--ink:#f9e601;--line:#f9e601;--line-soft:#f9e60166;--background:var(--paper);--foreground:var(--ink);color:var(--ink);background:var(--paper)}
+html,body{background:var(--paper)}
+
+/* hairlines that were hard-coded red */
+.poster-content{border-inline:.5px solid var(--line)}
+.portfolio-section{border-inline:.5px solid var(--line-soft)}
+.chapter-caption,.history-entry-copy{border-bottom-color:var(--line-soft)}
+.chapter-navigation button{border-color:var(--line-soft)}
+.history-line{background:#f9e60140}
+.footer-bottom{border-top-color:#163bd280}
+.film-window{background:#0c1f7a}
+.film-controls button{background:#0c1f7ab3}
+.film-fallback{background:#0c1f7ae8}
+.info-dialog input,.info-dialog textarea{border-color:var(--line-soft)}
+.info-dialog input::placeholder,.info-dialog textarea::placeholder{color:#c8bf5c}
+.study-preview{background:#1230b0}
+
+/* navigation — Figma: 34px / 1500, top 56px, side padding 56px */
+.navigation{top:5.5%;left:4.45%;right:4.45%;font-size:clamp(17px,2.27vw,40px);letter-spacing:-.02em;text-transform:uppercase}
+
+/* headline — CREA·TIVE / DES·IGN split around the mask */
+.hero-content{top:50%;left:2.2%;right:2.2%;transform:translateY(-50%);text-align:center}
+.headline{display:flex;flex-direction:column;align-items:center;gap:1.6cqw;letter-spacing:-.03em}
+.headline-top,.headline-bottom{display:flex;justify-content:center;align-items:flex-start;width:100%;height:auto;line-height:.85}
+.headline-top{font-size:23.2cqw}
+.headline-bottom{font-size:24.45cqw;width:100%}
+.headline-top span,.headline-bottom span{display:block}
+.hero-caption{display:none}
+
+/* mask — centred, 628×842 on a 1500×1024 frame */
+.mask-follower{top:50%}
+.mask-art{width:min(41.9vw,61.3svh)}
+
+/* rails — 01 / 05 · ODA NOBUNAGA · UNIFICATION OF JAPAN · 01 / 05 */
+.rail-label{font-size:15px;letter-spacing:.04em}
+.rail-number{top:5.5%}
+.rail-middle{top:30%}
+.rail-lower{top:55.5%}
+.rail-bottom{bottom:5.5%;top:auto}
+.rail-right .rail-label{transform:translate(-50%) rotate(0deg)}
+.seal{display:none}
+
+@media (aspect-ratio>=17/10) and (width>=800px){
+  .hero-content{top:50%;left:2.2%;right:2.2%}
+  .headline-top{font-size:20cqw}
+  .headline-bottom{font-size:21cqw}
+  .mask-follower{top:50%}
+  .mask-art{width:min(41.9vw,61.3svh)}
+}
+@media (width>=701px) and (width<=1100px) and (aspect-ratio<=17/10){
+  .mask-follower{top:50%}
+}
+@media (width<=700px){
+  .navigation{font-size:15px;top:5%;left:5%;right:5%}
+  .hero-content{top:50%;left:2%;right:2%}
+  .headline{gap:min(66vw,52svh)}
+  .headline-top,.headline-bottom{justify-content:center;width:100%;letter-spacing:-.03em}
+  .headline-top{font-size:30cqw}
+  .headline-bottom{font-size:37cqw}
+  .mask-follower{top:50%}
+  .mask-art{width:min(60vw,46svh)}
+  .rail-label{font-size:9px}
+}
+
+/* ── 02 / MANY FACES — mask scrub section ───────────────────────── */
+.faces{padding-top:100px;padding-bottom:90px;overflow:hidden;position:relative}
+.faces-stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:4%;padding-top:40px;min-height:min(78svh,760px)}
+.faces-mask{position:relative;aspect-ratio:1/1;pointer-events:none}
+.faces-scene{z-index:1}
+.faces-scene .smoke-canvas{opacity:.7}
+.faces-scene .mask-follower{left:29%;top:56%}
+.faces-scene .mask-art{width:min(34vw,62svh,560px)}
+.faces-stage,.faces .section-kicker{position:relative;z-index:2}
+.faces-text{position:relative;z-index:4}
+.faces-title{margin:0 0 28px;font:400 clamp(72px,11.5vw,190px)/.85 Anton,sans-serif;letter-spacing:-.03em;text-transform:uppercase;display:flex;flex-direction:column}
+.faces-title span:last-child{padding-left:.55em}
+.faces-copy{max-width:380px;margin:0 0 44px;font:700 14px/1.75 F37 Blanka,sans-serif}
+.faces-scale{max-width:460px}
+.faces-track{position:relative;height:1px;background:var(--line-soft);margin-bottom:16px}
+.faces-thumb{position:absolute;top:50%;left:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px #f9e60126}
+.faces-labels{display:flex;justify-content:space-between;font:700 11px/1 F37 Blanka,sans-serif;letter-spacing:.08em}
+.faces-labels span{opacity:.45;transition:opacity .25s}
+.faces-labels span.is-on{opacity:1}
+@media (width<=900px){
+  .faces-stage{grid-template-columns:1fr;gap:28px;min-height:0}
+  .faces-text{order:-1}
+  .faces-mask{width:min(100%,520px);justify-self:center}
+  .faces-scene .mask-follower{left:50%;top:auto;bottom:calc(90px + min(38vw,260px))}
+  .faces-scene .mask-art{width:min(68vw,460px)}
+  .faces-title{font-size:clamp(64px,19vw,140px)}
+}
+@media (width<=700px){
+  .faces{padding-top:65px;padding-bottom:68px}
+  .faces-copy{font-size:12px;margin-bottom:30px}
+}
+
+/* Font fallback: uses F37 Blanka when fonts/f37-blanka-bold.otf is present, Manrope otherwise */
+@font-face{font-family:"F37 Blanka";src:url(../fonts/f37-blanka-bold.otf) format("opentype"),url(../fonts/manrope.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}
